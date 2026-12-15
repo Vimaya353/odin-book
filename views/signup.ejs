@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<h1>Sign up</h1>
+<% if (error) { %><p class="error"><%= error %></p><% } %>
+<form class="card stack" action="/signup" method="post">
+  <label>Name <input name="name" value="<%= values.name %>" maxlength="50" required></label>
+  <label>Username <input name="username" value="<%= values.username %>" maxlength="20" required></label>
+  <label>Email <input type="email" name="email" value="<%= values.email %>" required></label>
+  <label>Password <input type="password" name="password" minlength="8" maxlength="72" required></label>
+  <button>Create account</button>
+</form>
+<p><a href="/login">I already have an account</a></p>
+<%- include('partials/footer') %>

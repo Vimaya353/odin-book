@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<h1>Home</h1>
+<form class="card stack" action="/posts" method="post">
+  <textarea name="content" placeholder="What's new?" maxlength="500" required></textarea>
+  <input type="url" name="imageUrl" placeholder="Image link (optional)">
+  <button>Post</button>
+</form>
+<% if (posts.length === 0) { %><p>No posts yet. Write one or follow some people.</p><% } %>
+<% for (const post of posts) { %>
+  <%- include('partials/post', { post }) %>
+<% } %>
+<%- include('partials/footer') %>

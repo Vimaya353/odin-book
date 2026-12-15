@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<h1>Odin-Book</h1>
+<% if (error) { %><p class="error"><%= error %></p><% } %>
+<form class="card stack" action="/login" method="post">
+  <label>Username <input name="username" autocomplete="username" required></label>
+  <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+  <button>Log in</button>
+</form>
+<form action="/guest" method="post"><button>Continue as guest</button></form>
+<p>No account? <a href="/signup">Sign up</a></p>
+<%- include('partials/footer') %>
