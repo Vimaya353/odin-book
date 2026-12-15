@@ -1,0 +1,36 @@
+<article class="card">
+  <div class="row">
+    <img class="avatar" src="<%= avatarFor(post.author) %>" alt="">
+    <div>
+      <a href="/users/<%= post.author.id %>"><strong><%= post.author.name %></strong></a><br>
+      <a class="muted" href="/posts/<%= post.id %>"><%= post.createdAt.toDateString() %></a>
+    </div>
+  </div>
+
+  <p><%= post.content %></p>
+  <% if (post.imageUrl) { %>
+    <img class="post-image" src="<%= post.imageUrl %>" alt="Image in post">
+  <% } %>
+
+  <div class="row">
+    <form action="/posts/<%= post.id %>/like" method="post">
+      <button><%= post.likes.some((l) => l.userId === currentUser.id) ? 'Unlike' : 'Like' %></button>
+    </form>
+    <span><%= post.likes.length %> likes</span>
+    <% if (post.authorId === currentUser.id) { %>
+      <form action="/posts/<%= post.id %>/delete" method="post"><button>Delete</button></form>
+    <% } %>
+  </div>
+
+  <% for (const comment of post.comments) { %>
+    <p class="comment">
+      <a href="/users/<%= comment.author.id %>"><strong><%= comment.author.name %></strong></a>
+      <%= comment.content %>
+    </p>
+  <% } %>
+
+  <form class="row" action="/posts/<%= post.id %>/comments" method="post">
+    <input name="content" placeholder="Write a comment" maxlength="300" required>
+    <button>Send</button>
+  </form>
+</article>

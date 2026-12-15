@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odin-Book</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<% if (currentUser) { %>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/users">People</a>
+    <a href="/requests">Requests</a>
+    <a href="/users/<%= currentUser.id %>">Profile</a>
+    <form action="/logout" method="post"><button>Log out</button></form>
+  </nav>
+<% } %>
+<main>
