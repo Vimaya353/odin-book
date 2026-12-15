@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<h1>People</h1>
+<% for (const user of users) { %>
+  <div class="card row">
+    <img class="avatar" src="<%= avatarFor(user) %>" alt="">
+    <a href="/users/<%= user.id %>"><%= user.name %> (@<%= user.username %>)</a>
+    <%- include('partials/follow-button', { user }) %>
+  </div>
+<% } %>
+<%- include('partials/footer') %>

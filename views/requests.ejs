@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<h1>Follow requests</h1>
+<% if (requests.length === 0) { %><p>No requests right now.</p><% } %>
+<% for (const request of requests) { %>
+  <div class="card row">
+    <img class="avatar" src="<%= avatarFor(request.follower) %>" alt="">
+    <a href="/users/<%= request.follower.id %>"><%= request.follower.name %></a>
+    <form action="/requests/<%= request.followerId %>/accept" method="post"><button>Accept</button></form>
+    <form action="/requests/<%= request.followerId %>/reject" method="post"><button>Reject</button></form>
+  </div>
+<% } %>
+<%- include('partials/footer') %>

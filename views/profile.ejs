@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<section class="card">
+  <img class="avatar big" src="<%= avatarFor(profile) %>" alt="Profile picture">
+  <h1><%= profile.name %></h1>
+  <p class="muted">@<%= profile.username %></p>
+  <p><%= profile.bio %></p>
+  <p><%= followerCount %> followers, <%= followingCount %> following</p>
+  <% if (profile.id === currentUser.id) { %>
+    <a href="/settings">Edit profile</a>
+  <% } else { %>
+    <%- include('partials/follow-button', { user: profile }) %>
+  <% } %>
+</section>
+<% for (const post of profile.posts) { %>
+  <%- include('partials/post', { post }) %>
+<% } %>
+<%- include('partials/footer') %>
