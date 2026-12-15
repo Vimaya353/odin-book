@@ -1,23 +1,16 @@
 {
   "name": "odin-book",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node --watch src/app.js",
+    "start": "node src/app.js",
+    "seed": "node seeds.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Vimaya353/odin-book.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/Vimaya353/odin-book/issues"
-  },
-  "homepage": "https://github.com/Vimaya353/odin-book#readme",
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
     "@prisma/adapter-pg": "^7.10.1",
