@@ -2,7 +2,7 @@
 
 A small Threads-style social app.
 
-**Live demo:** coming soon (click "Continue as guest")
+**Live demo:** https://odin-book-fzjb.onrender.com
 
 Features: accounts, guest login, follow requests, posts with image links, likes, comments and profiles.
 
