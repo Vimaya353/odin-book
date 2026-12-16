@@ -10,6 +10,8 @@
   --focus: #3a5bf0;
   --danger: #c4262e;
   --font: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --blob-a: rgba(58, 91, 240, 0.22);
+  --blob-b: rgba(229, 37, 75, 0.16);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,6 +25,8 @@
     --like: #ff5a7a;
     --focus: #8ea2ff;
     --danger: #ff7a80;
+        --blob-a: rgba(142, 162, 255, 0.16);
+    --blob-b: rgba(255, 90, 122, 0.12);
   }
 }
 
@@ -147,4 +151,45 @@ a.name:hover { text-decoration: underline; }
   .auth { grid-template-columns: 1fr; align-content: center; gap: 28px; }
   .profile { grid-template-columns: auto minmax(0, 1fr); }
   .profile-action { grid-column: 1 / -1; }
+}
+
+/* ---------- Slow moving background glow ---------- */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+body::before {
+  top: -20vmax;
+  left: -15vmax;
+  background: radial-gradient(circle, var(--blob-a) 0%, transparent 65%);
+  animation: drift-a 38s ease-in-out infinite alternate;
+}
+
+body::after {
+  bottom: -25vmax;
+  right: -15vmax;
+  background: radial-gradient(circle, var(--blob-b) 0%, transparent 65%);
+  animation: drift-b 46s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+  to { transform: translate(35vmax, 25vmax) scale(1.15); }
+}
+
+@keyframes drift-b {
+  to { transform: translate(-30vmax, -20vmax) scale(1.2); }
+}
+
+/* People who turn off motion in their system settings get a still background */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after { animation: none; }
 }
