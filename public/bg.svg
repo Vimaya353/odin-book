@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="pink"><stop offset="0" stop-color="#ff5a8a"/><stop offset="1" stop-color="#ff5a8a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blue"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#4f6bff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="yellow"><stop offset="0" stop-color="#ffc83d"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
+    <radialGradient id="green"><stop offset="0" stop-color="#2fd6a0"/><stop offset="1" stop-color="#2fd6a0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="purple"><stop offset="0" stop-color="#a45cff"/><stop offset="1" stop-color="#a45cff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orange"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#f6f2ff"/>
+  <circle cx="150" cy="150" r="520" fill="url(#pink)"/>
+  <circle cx="1400" cy="120" r="560" fill="url(#blue)"/>
+  <circle cx="800" cy="520" r="420" fill="url(#yellow)" opacity="0.8"/>
+  <circle cx="1450" cy="860" r="520" fill="url(#purple)"/>
+  <circle cx="120" cy="880" r="520" fill="url(#green)"/>
+  <circle cx="1000" cy="950" r="360" fill="url(#orange)" opacity="0.8"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3">
+    <path d="M-50 300 C 250 100, 450 500, 800 300 S 1400 100, 1650 350"/>
+    <path d="M-50 520 C 300 320, 500 720, 850 520 S 1400 320, 1650 570"/>
+    <path d="M-50 740 C 300 540, 550 940, 900 740 S 1450 540, 1650 790"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.7">
+    <circle cx="260" cy="620" r="9"/><circle cx="560" cy="160" r="6"/><circle cx="1180" cy="430" r="10"/>
+    <circle cx="1320" cy="640" r="6"/><circle cx="720" cy="820" r="8"/><circle cx="420" cy="420" r="5"/>
+    <circle cx="980" cy="200" r="7"/><circle cx="90" cy="420" r="6"/><circle cx="1500" cy="420" r="7"/>
+  </g>
+</svg>

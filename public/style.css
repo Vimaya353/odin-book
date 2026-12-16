@@ -51,7 +51,7 @@ a.name:hover { text-decoration: underline; }
 
 /* ---------- Page layout ---------- */
 .shell { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); }
-.column { background: var(--surface); border-inline: 1px solid var(--line); min-height: 100vh; }
+.column { background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(14px); border-inline: 1px solid var(--line); min-height: 100vh; }
 
 .rail { position: sticky; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; gap: 4px; padding: 20px 16px 20px 0; }
 .rail form:last-child { margin-top: auto; }
@@ -192,4 +192,19 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::before,
   body::after { animation: none; }
+}
+
+/* ---------- Background picture ---------- */
+html::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/bg.svg') center / cover no-repeat;
+  opacity: 0.4;
+}
+
+@media (prefers-color-scheme: dark) {
+  html::before { opacity: 0.2; }
 }
