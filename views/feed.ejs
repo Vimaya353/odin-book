@@ -1,12 +1,19 @@
 <%- include('partials/header') %>
-<h1>Home</h1>
-<form class="card stack" action="/posts" method="post">
-  <textarea name="content" placeholder="What's new?" maxlength="500" required></textarea>
-  <input type="url" name="imageUrl" placeholder="Image link (optional)">
-  <button>Post</button>
+<div class="topbar"><h1>Home</h1></div>
+<form class="composer" action="/posts" method="post">
+  <img class="avatar" src="<%= avatarFor(currentUser) %>" alt="">
+  <div class="composer-fields">
+    <textarea name="content" rows="2" placeholder="What's on your mind?" maxlength="500" required aria-label="Post text"></textarea>
+    <input type="url" name="imageUrl" placeholder="Image link (optional)" aria-label="Image link">
+    <div class="composer-foot"><button class="btn">Post</button></div>
+  </div>
 </form>
-<% if (posts.length === 0) { %><p>No posts yet. Write one or follow some people.</p><% } %>
-<% for (const post of posts) { %>
-  <%- include('partials/post', { post }) %>
+<% if (posts.length === 0) { %>
+  <p class="empty">Your feed is quiet. Write a post or <a href="/users">find people to follow</a>.</p>
 <% } %>
+<section>
+  <% for (const post of posts) { %>
+    <%- include('partials/post', { post }) %>
+  <% } %>
+</section>
 <%- include('partials/footer') %>

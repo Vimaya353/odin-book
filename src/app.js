@@ -7,6 +7,7 @@ import pg from 'pg';
 import passport from './passport.js';
 import { requireLogin } from './middleware.js';
 import { avatarFor } from './helpers.js';
+import { prisma } from './db.js';
 import authRoutes from './routes/auth.js';
 import postRoutes from './routes/posts.js';
 import userRoutes from './routes/users.js';
@@ -46,11 +47,19 @@ app.use(passport.session());
 app.use((req, res, next) => {
   res.locals.currentUser = req.user || null;
   res.locals.avatarFor = avatarFor;
+  res.locals.path = req.path;
   next();
 });
 
 app.use(authRoutes); // login, signup, guest, logout (public)
 app.use(requireLogin); // everything below needs login
+// Number shown on the Requests menu link
+app.use(async (req, res, next) => {
+  res.locals.pendingCount = await prisma.follow.count({
+    where: { followingId: req.user.id, status: 'PENDING' },
+  });
+  next();
+});
 app.use(postRoutes);
 app.use(userRoutes);
 

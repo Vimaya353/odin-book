@@ -1,12 +1,17 @@
 <%- include('partials/header') %>
-<h1>Sign up</h1>
-<% if (error) { %><p class="error"><%= error %></p><% } %>
-<form class="card stack" action="/signup" method="post">
-  <label>Name <input name="name" value="<%= values.name %>" maxlength="50" required></label>
-  <label>Username <input name="username" value="<%= values.username %>" maxlength="20" required></label>
-  <label>Email <input type="email" name="email" value="<%= values.email %>" required></label>
-  <label>Password <input type="password" name="password" minlength="8" maxlength="72" required></label>
-  <button>Create account</button>
-</form>
-<p><a href="/login">I already have an account</a></p>
+<div class="auth-intro">
+  <h1 class="wordmark">Odin-Book</h1>
+  <p>Make an account to post and follow people.</p>
+</div>
+<div class="auth-panel">
+  <% if (error) { %><p class="alert" role="alert"><%= error %></p><% } %>
+  <form class="form" action="/signup" method="post">
+    <label class="field">Name <input name="name" value="<%= values.name %>" maxlength="50" autocomplete="name" required></label>
+    <label class="field">Username <input name="username" value="<%= values.username %>" maxlength="20" autocomplete="username" required></label>
+    <label class="field">Email <input type="email" name="email" value="<%= values.email %>" autocomplete="email" required></label>
+    <label class="field">Password (8 characters or more) <input type="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+    <button class="btn block">Create account</button>
+  </form>
+  <p class="switch">Already have an account? <a href="/login">Log in</a></p>
+</div>
 <%- include('partials/footer') %>

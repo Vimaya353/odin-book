@@ -1,36 +1,56 @@
-<article class="card">
-  <div class="row">
-    <img class="avatar" src="<%= avatarFor(post.author) %>" alt="">
-    <div>
-      <a href="/users/<%= post.author.id %>"><strong><%= post.author.name %></strong></a><br>
-      <a class="muted" href="/posts/<%= post.id %>"><%= post.createdAt.toDateString() %></a>
+<%
+const ago = (date) => {
+  const s = Math.floor((Date.now() - date.getTime()) / 1000);
+  if (s < 60) return 'now';
+  const m = Math.floor(s / 60);
+  if (m < 60) return m + 'm';
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + 'h';
+  const d = Math.floor(h / 24);
+  if (d < 7) return d + 'd';
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+};
+const liked = post.likes.some((l) => l.userId === currentUser.id);
+%>
+<article class="post">
+  <a href="/users/<%= post.author.id %>"><img class="avatar" src="<%= avatarFor(post.author) %>" alt=""></a>
+  <div class="post-main">
+    <div class="post-head">
+      <a class="name" href="/users/<%= post.author.id %>"><%= post.author.name %></a>
+      <span class="handle">@<%= post.author.username %></span>
+      <a class="time" href="/posts/<%= post.id %>"><time datetime="<%= post.createdAt.toISOString() %>"><%= ago(post.createdAt) %></time></a>
     </div>
-  </div>
-
-  <p><%= post.content %></p>
-  <% if (post.imageUrl) { %>
-    <img class="post-image" src="<%= post.imageUrl %>" alt="Image in post">
-  <% } %>
-
-  <div class="row">
-    <form action="/posts/<%= post.id %>/like" method="post">
-      <button><%= post.likes.some((l) => l.userId === currentUser.id) ? 'Unlike' : 'Like' %></button>
-    </form>
-    <span><%= post.likes.length %> likes</span>
-    <% if (post.authorId === currentUser.id) { %>
-      <form action="/posts/<%= post.id %>/delete" method="post"><button>Delete</button></form>
+    <p class="post-text"><%= post.content %></p>
+    <% if (post.imageUrl) { %>
+      <img class="post-image" src="<%= post.imageUrl %>" alt="Image attached to the post" loading="lazy">
     <% } %>
+
+    <div class="actions">
+      <form action="/posts/<%= post.id %>/like" method="post">
+        <button class="action<%= liked ? ' liked' : '' %>" aria-label="<%= liked ? 'Unlike' : 'Like' %>"><%- include('icon', { name: 'heart' }) %><span><%= post.likes.length || '' %></span></button>
+      </form>
+      <a class="action" href="/posts/<%= post.id %>" aria-label="Comments"><%- include('icon', { name: 'comment' }) %><span><%= post.comments.length || '' %></span></a>
+      <% if (post.authorId === currentUser.id) { %>
+        <form class="push" action="/posts/<%= post.id %>/delete" method="post">
+          <button class="action danger" aria-label="Delete post"><%- include('icon', { name: 'trash' }) %></button>
+        </form>
+      <% } %>
+    </div>
+
+    <% if (post.comments.length > 0) { %>
+      <div class="replies">
+        <% for (const comment of post.comments) { %>
+          <div class="reply">
+            <a href="/users/<%= comment.author.id %>"><img class="avatar sm" src="<%= avatarFor(comment.author) %>" alt=""></a>
+            <p><a class="name" href="/users/<%= comment.author.id %>"><%= comment.author.name %></a> <%= comment.content %> <span class="time"><%= ago(comment.createdAt) %></span></p>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+
+    <form class="reply-form" action="/posts/<%= post.id %>/comments" method="post">
+      <input name="content" placeholder="Add a comment" maxlength="300" required aria-label="Add a comment">
+      <button class="btn small">Comment</button>
+    </form>
   </div>
-
-  <% for (const comment of post.comments) { %>
-    <p class="comment">
-      <a href="/users/<%= comment.author.id %>"><strong><%= comment.author.name %></strong></a>
-      <%= comment.content %>
-    </p>
-  <% } %>
-
-  <form class="row" action="/posts/<%= post.id %>/comments" method="post">
-    <input name="content" placeholder="Write a comment" maxlength="300" required>
-    <button>Send</button>
-  </form>
 </article>

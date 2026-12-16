@@ -1,11 +1,17 @@
 <%- include('partials/header') %>
-<h1>Odin-Book</h1>
-<% if (error) { %><p class="error"><%= error %></p><% } %>
-<form class="card stack" action="/login" method="post">
-  <label>Username <input name="username" autocomplete="username" required></label>
-  <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
-  <button>Log in</button>
-</form>
-<form action="/guest" method="post"><button>Continue as guest</button></form>
-<p>No account? <a href="/signup">Sign up</a></p>
+<div class="auth-intro">
+  <h1 class="wordmark">Odin-Book</h1>
+  <p>Short posts from the people you follow.</p>
+</div>
+<div class="auth-panel">
+  <% if (error) { %><p class="alert" role="alert"><%= error %></p><% } %>
+  <form class="form" action="/login" method="post">
+    <label class="field">Username <input name="username" autocomplete="username" required></label>
+    <label class="field">Password <input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="btn block">Log in</button>
+  </form>
+  <div class="divider">or</div>
+  <form action="/guest" method="post"><button class="btn outline block">Continue as guest</button></form>
+  <p class="switch">New here? <a href="/signup">Create an account</a></p>
+</div>
 <%- include('partials/footer') %>

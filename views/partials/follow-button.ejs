@@ -1,8 +1,8 @@
 <% const status = follows.get(user.id); %>
 <% if (!status) { %>
-  <form action="/users/<%= user.id %>/follow" method="post"><button>Follow</button></form>
+  <form action="/users/<%= user.id %>/follow" method="post"><button class="btn small">Follow</button></form>
 <% } else { %>
   <form action="/users/<%= user.id %>/unfollow" method="post">
-    <button><%= status === 'PENDING' ? 'Requested (cancel)' : 'Unfollow' %></button>
+    <button class="btn small outline" title="<%= status === 'PENDING' ? 'Cancel follow request' : 'Unfollow' %>"><%= status === 'PENDING' ? 'Requested' : 'Following' %></button>
   </form>
 <% } %>

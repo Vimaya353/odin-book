@@ -1,9 +1,13 @@
 <%- include('partials/header') %>
-<h1>People</h1>
+<div class="topbar"><h1>People</h1></div>
 <% for (const user of users) { %>
-  <div class="card row">
-    <img class="avatar" src="<%= avatarFor(user) %>" alt="">
-    <a href="/users/<%= user.id %>"><%= user.name %> (@<%= user.username %>)</a>
+  <div class="person">
+    <a href="/users/<%= user.id %>"><img class="avatar" src="<%= avatarFor(user) %>" alt=""></a>
+    <a class="person-info" href="/users/<%= user.id %>">
+      <span class="name"><%= user.name %></span>
+      <span class="handle">@<%= user.username %></span>
+      <% if (user.bio) { %><span class="bio"><%= user.bio %></span><% } %>
+    </a>
     <%- include('partials/follow-button', { user }) %>
   </div>
 <% } %>

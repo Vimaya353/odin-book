@@ -1,17 +1,28 @@
 <%- include('partials/header') %>
-<section class="card">
-  <img class="avatar big" src="<%= avatarFor(profile) %>" alt="Profile picture">
-  <h1><%= profile.name %></h1>
-  <p class="muted">@<%= profile.username %></p>
-  <p><%= profile.bio %></p>
-  <p><%= followerCount %> followers, <%= followingCount %> following</p>
-  <% if (profile.id === currentUser.id) { %>
-    <a href="/settings">Edit profile</a>
-  <% } else { %>
-    <%- include('partials/follow-button', { user: profile }) %>
+<div class="topbar"><h1>Profile</h1></div>
+<section class="profile">
+  <img class="avatar xl" src="<%= avatarFor(profile) %>" alt="Profile picture of <%= profile.name %>">
+  <div>
+    <h2 class="profile-name"><%= profile.name %></h2>
+    <p class="handle">@<%= profile.username %></p>
+    <% if (profile.bio) { %><p class="bio"><%= profile.bio %></p><% } %>
+    <p class="counts">
+      <span><strong><%= followerCount %></strong> followers</span>
+      <span><strong><%= followingCount %></strong> following</span>
+    </p>
+  </div>
+  <div class="profile-action">
+    <% if (profile.id === currentUser.id) { %>
+      <a class="btn small outline" href="/settings">Edit profile</a>
+    <% } else { %>
+      <%- include('partials/follow-button', { user: profile }) %>
+    <% } %>
+  </div>
+</section>
+<% if (profile.posts.length === 0) { %><p class="empty">No posts yet.</p><% } %>
+<section>
+  <% for (const post of profile.posts) { %>
+    <%- include('partials/post', { post }) %>
   <% } %>
 </section>
-<% for (const post of profile.posts) { %>
-  <%- include('partials/post', { post }) %>
-<% } %>
 <%- include('partials/footer') %>
